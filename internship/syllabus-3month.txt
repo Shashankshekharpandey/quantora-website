@@ -1,0 +1,31 @@
+3-month AI internship | Quantora AI Academy
+2027 curriculum
+
+Basic Python and school-level algebra are helpful.
+Analyze data, compare a baseline model, and evaluate a simple cited AI application.
+
+Month 1: AI and machine learning
+Turn a messy dataset into a documented analysis and decide whether a prediction task is justified.
+  Week 1: Frame an AI problem — Prediction, ranking, generation and automation; objective, observation unit and success metric.
+  Week 2: Prepare data for AI — Python, NumPy, Pandas and SQL; row grain, missing values, joins and feature types.
+  Week 3: Reason with distributions — Mean, median, variance, conditional probability, sampling and correlation.
+  Week 4: Train a first model — Classification baseline, train/test split, precision and recall.
+  Practical resource: Use a public or synthetic retail dataset to explain a monthly change. Reconcile two metrics independently and record an alternative explanation.
+
+Month 2: Deep learning and generative AI
+Explain how a language model uses context and test whether its output satisfies an explicit contract.
+  Week 5: Follow one training step — Vectors, matrix multiplication, activations, loss and the gradient update rule.
+  Week 6: Understand transformers — Attention, tokenization, context windows and autoregressive decoding.
+  Week 7: Represent language — Tokenization, TF-IDF, embeddings, sentiment and entity tagging.
+  Week 8: Validate model outputs — Structured extraction, schema checking, tool-call boundaries and regression tests.
+  Practical resource: Extract fields from a set of synthetic support tickets. Compare two prompts against labeled expected outputs and record errors.
+
+Month 3: Modern AI applications
+Retrieve source evidence and separate search failures from answer failures.
+  Week 9: Build the collection — Parse documents, preserve page metadata and choose a chunking strategy.
+  Week 10: Compare search methods — Keyword search, cosine similarity, vectors and metadata filtering.
+  Week 11: Introduce MCP — Hosts, clients, servers, tools and resources; inspect an agent trace and evaluate task completion.
+  Week 12: Test grounded answers — Citations, abstention, retrieval hit rate and access-aware results.
+  Practical resource: Build cited Q&A from public documents and test answerable, ambiguous and unsupported questions separately.
+
+Program inquiries: https://www.quantoraanalytics.in/internship/?program=3month#apply

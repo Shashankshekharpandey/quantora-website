@@ -23,7 +23,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="preload" href="/assets/fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/instrument-serif-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/style.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -39,38 +41,24 @@
     }
   }
   </script>
+<link rel="stylesheet" href="/assets/css/quantora.css">
+<link rel="stylesheet" href="/assets/css/refinement.css">
+<link rel="stylesheet" href="/assets/css/homepage.css">
+<link rel="stylesheet" href="/assets/css/brand.css">
+<script>document.documentElement.classList.add("qx-js");setTimeout(function(){if(!window.qxMotion)document.documentElement.classList.remove("qx-js")},2500)</script>
 </head>
 
-<body>
+<body class="q-site qx qx-legacy">
   <a href="https://wa.me/917979801671" class="whatsapp-sticky" aria-label="Chat on WhatsApp" target="_blank" rel="noopener noreferrer"><svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
-  <header class="site-header">
-    <div class="container nav-container">
-      <a href="../" class="nav-logo" aria-label="Quantora Analytics Home">
-        <span class="nav-logo-mark" aria-hidden="true">Q</span>
-        <span class="nav-logo-text">Quantora<span class="nav-logo-faded"> Analytics</span></span>
-      </a>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span>
-      </button>
-      <nav class="site-nav" aria-label="Main navigation">
-        <ul class="nav-links">
-          <li><a href="../" class="nav-link">Home</a></li>
-          <li><a href="../services/" class="nav-link">Services</a></li>
-          <li><a href="../case-studies/" class="nav-link">Case Studies</a></li>
-          <li><a href="../about/" class="nav-link nav-link-active" aria-current="page">About</a></li>
-          <li><a href="../team/" class="nav-link">Team</a></li>
-          <li><a href="../internship/" class="nav-link">Internship</a></li>
-          <li><a href="../blog/" class="nav-link">Blog</a></li>
-          <li><a href="../contact/" class="nav-link">Contact</a></li>
-        </ul>
-        <a href="../contact/" class="btn btn-sm btn-primary nav-cta">Book Consultation</a>
-      </nav>
-    </div>
-  </header>
+  <a class="q-skip" href="#content">Skip to content</a>
+<header class="q-header"><div class="q-shell q-nav-row"><a class="q-brand" href="/" aria-label="Quantora Analytics home"><span class="q-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><g transform="translate(1 1)" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="M32.79 41.16A14 14 0 1 1 41.16 32.79"/><path d="M33.6 33.6l6.4 6.4"/><circle class="q-mark-node" cx="45.5" cy="45.5" r="4.6" fill="#e0a43a" stroke="none"/></g></svg></span><span>Quantora<span class="q-brand-sub">Analytics</span></span></a><button class="q-menu" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Menu</button>
+<nav id="site-nav" class="q-nav" aria-label="Primary"><details class="q-dropdown"><summary>Solutions</summary><div><a href="/services/">Solutions</a><a href="/services/voice-ai/">Voice AI</a><a href="/services/rag-development/">Enterprise RAG</a><a href="/services/agentic-ai/">Agentic AI</a><a href="/services/ai-infrastructure/">AI Infrastructure</a><a href="/services/ai-product-development/">AI product development</a></div></details><a href="/industries/">Industries</a><a href="/case-studies/">Our Work</a><a href="/labs/">AI Labs</a><a href="/internship/">Academy</a><a href="/blog/">Insights</a><a href="/about/" aria-current="page">About</a><a href="/contact/">Contact</a>
+</nav><a href="/contact/" class="q-button q-nav-cta">Discuss your project</a></div>
+</header>
 
-  <main id="main-content">
-    <section class="section page-hero-section" data-animate>
-      <div class="container">
+  <main id="content">
+    <section class="qh-visual-hero qh-visual--portrait section page-hero-section" data-animate>
+      <div class="container"><div class="qh-visual-copy">
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="../">Home</a><span class="breadcrumb-sep" aria-hidden="true">/</span>
           <span aria-current="page">About</span>
@@ -82,7 +70,7 @@
           and production. Founded by Shashank Pandey, we help teams ship reliable AI systems, resilient pipelines,
           and intelligent applications that drive measurable business outcomes.
         </p>
-      </div>
+      </div><figure class="qh-visual-media"><img src="/assets/img/shashank-pandey.jpg" width="398" height="401" alt="Shashank Shekhar Pandey, founder of Quantora Analytics" fetchpriority="high" decoding="async"></figure></div>
     </section>
 
     <section class="section" data-animate>
@@ -125,25 +113,23 @@
               <img src="../assets/img/shashank-pandey.jpg" alt="Shashank Shekhar Pandey – AI Engineer and Founder of Quantora Analytics" class="founder-photo" />
               <div>
                 <h3 style="margin:0;">Shashank Shekhar Pandey</h3>
-                <p style="margin:0; color:var(--accent); font-weight:500;">AI Engineer &amp; Founder, Quantora Analytics</p>
+                <p style="margin:0; color:var(--accent); font-weight:500;">AI Engineer &amp; AI Product Engineer · Founder, Quantora Analytics</p>
                 <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">Chandigarh / Mohali, India &nbsp;&middot;&nbsp; 4+ years in AI/ML</p>
               </div>
             </div>
             <p>
-              Shashank Shekhar Pandey is an AI Engineer with 4+ years of experience building production AI systems
-              across Machine Learning, Generative AI, Voice AI, RAG, and LLM infrastructure. He founded Quantora
-              Analytics to bridge the gap between AI experimentation and real-world production deployment.
+              Shashank Shekhar Pandey is an AI Engineer and AI Product Engineer who turns promising AI ideas into
+              systems people can rely on. Over 4+ years he has built production AI across machine learning, generative AI,
+              Voice AI, retrieval-augmented generation and LLM infrastructure. He founded Quantora Analytics to close
+              the gap between impressive AI demos and dependable, real-world products.
             </p>
             <p>
-              He is currently an AI Engineer at <strong>Bizetikk, Chandigarh</strong>, where he leads Voice AI platform
-              development and hybrid RAG infrastructure. Previously held roles as AI/ML Developer at Eminence Technology
-              (Mohali), Data Scientist at PAI Solutions (Delhi), and ML Engineer at ECPL (Ludhiana).
+              Most recently he has led <strong>Voice AI platform development and hybrid RAG infrastructure</strong>.
+              Earlier roles as an AI/ML Developer, Data Scientist and ML Engineer took him from forecasting and churn
+              models to natural-language data access and multi-model generative AI products. That end-to-end range,
+              from the data and the model to the product a team actually uses, is what he brings to every Quantora engagement.
             </p>
-            <p>
-              Known for delivering measurable results: <strong>65% reduction in QA effort</strong> via automated call auditing,
-              <strong>60% GPU memory savings</strong> via quantized inference, <strong>28% hallucination reduction</strong> via LoRA fine-tuning,
-              and <strong>40% latency improvement</strong> in LLM pipelines.
-            </p>
+
             <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1rem;">
               <span class="tech-pill">Generative AI</span><span class="tech-pill">Voice AI</span><span class="tech-pill">Agentic AI</span>
               <span class="tech-pill">RAG</span><span class="tech-pill">LangGraph</span><span class="tech-pill">LLM Fine-tuning</span>
@@ -162,14 +148,13 @@
               <li><strong>Name:</strong> Shashank Shekhar Pandey</li>
               <li><strong>Experience:</strong> 4+ years in production AI/ML</li>
               <li><strong>Location:</strong> Chandigarh / Mohali, India</li>
-              <li><strong>Current role:</strong> AI Engineer, Bizetikk (Chandigarh)</li>
-              <li><strong>Previous roles:</strong> AI/ML Developer – Eminence Technology · Data Scientist – PAI Solutions · ML Engineer – ECPL</li>
+              <li><strong>Roles:</strong> AI Engineer · AI Product Engineer · AI/ML Developer · Data Scientist · ML Engineer</li>
               <li><strong>Specialization:</strong> Voice AI, RAG, Agentic AI, LLM Fine-tuning, MLOps</li>
               <li><strong>Cloud:</strong> AWS (Bedrock, EC2, S3, SageMaker, IAM) · GCP Vertex AI</li>
               <li><strong>Frameworks:</strong> LangChain, LangGraph, CrewAI, AutoGen, FastAPI</li>
               <li><strong>Education:</strong> MBA – Data Analytics and Intelligence</li>
               <li><strong>Certifications:</strong> TensorFlow Developer (Google) · Machine Learning (IBM) · Google BI Professional · Statistics (Stanford) · Generative AI Architecture (Edureka)</li>
-              <li><strong>Key results:</strong> 65% QA effort reduction · 60% GPU cost savings · 28% hallucination reduction · 40% latency improvement</li>
+
               <li><strong>Email:</strong> <a href="mailto:shashank.datawiz808@gmail.com">shashank.datawiz808@gmail.com</a></li>
               <li><strong>Phone:</strong> <a href="tel:+917979801671">+91 79798 01671</a></li>
               <li><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/shashankpandey1997" target="_blank" rel="noopener noreferrer">linkedin.com/in/shashankpandey1997</a></li>
@@ -265,48 +250,11 @@
     </section>
   </main>
 
-  <footer class="site-footer" role="contentinfo">
-    <div class="container">
-      <div class="footer-top">
-        <div class="footer-brand">
-          <a href="../" class="nav-logo" aria-label="Quantora Analytics Home"><span class="nav-logo-mark" aria-hidden="true">Q</span><span class="footer-logo-text">Quantora Analytics</span></a>
-          <p class="footer-tagline">Enterprise AI consulting — from idea to production.</p>
-          <div class="footer-contact">
-            <a href="mailto:shashank.datawiz808@gmail.com" class="footer-contact-link">shashank.datawiz808@gmail.com</a>
-            <a href="tel:+917979801671" class="footer-contact-link">+91 79798 01671</a>
-          </div>
-        </div>
-        <div class="footer-links">
-          <div>
-            <p class="footer-heading">Services</p>
-            <a href="../services/generative-ai/">Generative AI</a>
-            <a href="../services/voice-ai/">Voice AI</a>
-            <a href="../services/rag-development/">RAG Platforms</a>
-            <a href="../services/mlops/">MLOps</a>
-          </div>
-          <div>
-            <p class="footer-heading">Company</p>
-            <a href="../about/">About</a>
-            <a href="../team/">Team</a>
-            <a href="../shashank-shekhar-pandey/">Founder</a>
-            <a href="../case-studies/">Case Studies</a>
-          </div>
-          <div>
-            <p class="footer-heading">Resources</p>
-            <a href="../faq/">FAQ</a>
-            <a href="../pricing/">Pricing</a>
-            <a href="../internship/">Internship</a>
-            <a href="../privacy-policy/">Privacy Policy</a>
-          </div>
-        </div>
-      </div>
-      <div class="footer-bottom">
-        <span>© <span id="footer-year"></span> Quantora Analytics. All rights reserved.</span>
-      </div>
-    </div>
-  </footer>
+  <footer class="q-footer"><div class="q-shell q-footer-grid"><div><a class="q-brand" href="/" aria-label="Quantora Analytics home"><span class="q-mark" aria-hidden="true"><svg viewBox="0 0 64 64" focusable="false"><g transform="translate(1 1)" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linecap="round"><path d="M32.79 41.16A14 14 0 1 1 41.16 32.79"/><path d="M33.6 33.6l6.4 6.4"/><circle class="q-mark-node" cx="45.5" cy="45.5" r="4.6" fill="#e0a43a" stroke="none"/></g></svg></span><span>Quantora<span class="q-brand-sub">Analytics</span></span></a><p>AI systems engineering and enterprise consulting.</p><a href="mailto:shashank.datawiz808@gmail.com">Email Quantora</a><a href="https://www.linkedin.com/company/quantora-analytics">LinkedIn</a></div><div><h2>Services</h2><a href="/services/voice-ai/">Voice AI</a><a href="/services/rag-development/">Enterprise RAG</a><a href="/services/agentic-ai/">Agentic AI</a><a href="/services/ai-infrastructure/">AI Infrastructure</a><a href="/industries/">Industries</a><a href="/pricing/">Engagement models</a></div><div><h2>Company</h2><a href="/case-studies/">Our Work</a><a href="/labs/">AI Labs</a><a href="/internship/">Academy</a><a href="/blog/">Insights</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/shashank-shekhar-pandey/">Founder</a><a href="/careers/">Careers</a></div><div><h2>Policies</h2><a href="/site-directory/">All pages</a><a href="/privacy-policy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookie-policy/">Cookies</a><p>© <span id="footer-year">2027</span> Quantora Analytics</p></div></div>
+</footer>
 
   <script src="../assets/js/main.js" defer></script>
+<script src="/assets/js/motion.js" defer></script>
 </body>
 
 </html>

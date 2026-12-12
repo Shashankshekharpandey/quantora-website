@@ -8,3 +8,10 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Generated public release
+/dist/
+
+# Internal working notes (kept local, not published)
+/docs/
+/AGENTS.md

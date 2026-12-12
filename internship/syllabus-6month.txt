@@ -1,0 +1,55 @@
+6-month AI internship | Quantora AI Academy
+2027 curriculum
+
+Basic Python, data tables and familiarity with algebra are helpful.
+Compare models and build evaluated examples in vision, retrieval and voice AI.
+
+Month 1: AI, data and statistics
+Turn a messy dataset into a documented analysis and decide whether a prediction task is justified.
+  Week 1: Frame an AI problem — Prediction, ranking, generation and automation; objective, observation unit and success metric.
+  Week 2: Prepare data for AI — Python, NumPy, Pandas and SQL; row grain, missing values, joins and feature types.
+  Week 3: Reason with distributions — Mean, median, variance, conditional probability, sampling and correlation.
+  Week 4: Communicate a finding — Visualization, denominators and uncertainty; design a data-quality checklist.
+  Practical resource: Use a public or synthetic retail dataset to explain a monthly change. Reconcile two metrics independently and record an alternative explanation.
+
+Month 2: Applied machine learning
+Build and evaluate a baseline before comparing a more complex model.
+  Week 5: Establish a baseline — Regression and classification; compare against the median or majority class.
+  Week 6: Split and transform — Training, validation and test sets; temporal splits, leakage and fitted preprocessing.
+  Week 7: Compare models — Logistic regression, decision trees, random forests and gradient boosting; cross-validation.
+  Week 8: Evaluate the decision — Precision, recall, threshold and error slices; clustering and recommendation basics.
+  Practical resource: Rank customers for a limited retention campaign. Compare an interpretable baseline with a tree-based model at a fixed outreach capacity.
+
+Month 3: Neural networks, language and vision
+Explain gradient-based learning and diagnose errors in a text or image classifier.
+  Week 9: Follow one training step — Vectors, matrix multiplication, activations, loss and the gradient update rule.
+  Week 10: Train and validate a network — PyTorch tensors, batching, regularization and learning curves.
+  Week 11: Represent language — Tokenization, TF-IDF, embeddings, sentiment and entity tagging.
+  Week 12: Represent images — Convolution, transfer learning, classification, detection and segmentation.
+  Practical resource: Compare a simple classifier and a neural model on a labeled image dataset. Inspect five errors and report the weakest class.
+
+Month 4: Generative AI and LLMs
+Explain how a language model uses context and test whether its output satisfies an explicit contract.
+  Week 13: Understand transformers — Attention, tokenization, context windows and autoregressive decoding.
+  Week 14: Compare generation controls — Sampling, temperature, token budgets and open-weight models.
+  Week 15: Engineer context — Instructions, evidence ordering, few-shot examples, and clear fallback behavior.
+  Week 16: Validate model outputs — Structured extraction, schema checking, tool-call boundaries and regression tests.
+  Practical resource: Extract fields from a set of synthetic support tickets. Compare two prompts against labeled expected outputs and record errors.
+
+Month 5: Advanced RAG and agentic AI
+Retrieve source evidence and separate search failures from answer failures.
+  Week 17: Build the collection — Parse documents, preserve page metadata and choose a chunking strategy.
+  Week 18: Improve retrieval — Hybrid search, BM25, reciprocal rank fusion and reranking.
+  Week 19: Scope tool actions — Typed arguments, authorization, read-only access and explicit approval.
+  Week 20: Introduce MCP — Hosts, clients, servers, tools and resources; inspect an agent trace and evaluate task completion.
+  Practical resource: Build cited Q&A from public documents and test answerable, ambiguous and unsupported questions separately.
+
+Month 6: Voice and multimodal AI
+Design a voice or document-understanding study and measure its major failure modes.
+  Week 21: Represent audio — Sample rate, STT, TTS, voice-activity detection and word error rate.
+  Week 22: Plan a voice turn — Streaming, interruptions, turn-taking, latency and escalation.
+  Week 23: Combine text and images — Vision-language models, OCR, document layout and evidence attribution.
+  Week 24: Evaluate across modalities — Word error rates, image/chart evidence, refusals and performance by input condition.
+  Practical resource: Evaluate a synthetic voice-assistance flow under clear and noisy conditions, then compare OCR-only with image-aware extraction on public documents.
+
+Program inquiries: https://www.quantoraanalytics.in/internship/?program=6month#apply

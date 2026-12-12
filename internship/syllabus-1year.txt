@@ -1,0 +1,103 @@
+12-month AI internship | Quantora AI Academy
+2027 curriculum
+
+Comfortable Python, basic probability and experience with one AI learning project are helpful.
+Design, compare and document an AI system with clear evidence, evaluation and operating tradeoffs.
+
+Month 1: AI, data and statistics
+Turn a messy dataset into a documented analysis and decide whether a prediction task is justified.
+  Week 1: Frame an AI problem — Prediction, ranking, generation and automation; objective, observation unit and success metric.
+  Week 2: Prepare data for AI — Python, NumPy, Pandas and SQL; row grain, missing values, joins and feature types.
+  Week 3: Reason with distributions — Mean, median, variance, conditional probability, sampling and correlation.
+  Week 4: Communicate a finding — Visualization, denominators and uncertainty; design a data-quality checklist.
+  Practical resource: Use a public or synthetic retail dataset to explain a monthly change. Reconcile two metrics independently and record an alternative explanation.
+
+Month 2: Statistical reasoning and experiments
+Measure uncertainty in a model or decision and document the assumptions behind the result.
+  Week 5: Conditional probability — Base rates, Bayes intuition and calibration.
+  Week 6: Estimate uncertainty — Bootstrap intervals, variation across folds and paired comparisons.
+  Week 7: Design a test — Null hypotheses, practical effect size and sampling assumptions.
+  Week 8: Read the failures — Slice analysis, class imbalance and dataset representativeness.
+  Practical resource: Bootstrap the difference in error between two models and explain whether the result is large enough to change a decision.
+
+Month 3: Applied machine learning
+Build and evaluate a baseline before comparing a more complex model.
+  Week 9: Establish a baseline — Regression and classification; compare against the median or majority class.
+  Week 10: Split and transform — Training, validation and test sets; temporal splits, leakage and fitted preprocessing.
+  Week 11: Compare models — Logistic regression, decision trees, random forests and gradient boosting; cross-validation.
+  Week 12: Evaluate the decision — Precision, recall, threshold and error slices; clustering and recommendation basics.
+  Practical resource: Rank customers for a limited retention campaign. Compare an interpretable baseline with a tree-based model at a fixed outreach capacity.
+
+Month 4: Neural networks, language and vision
+Explain gradient-based learning and diagnose errors in a text or image classifier.
+  Week 13: Follow one training step — Vectors, matrix multiplication, activations, loss and the gradient update rule.
+  Week 14: Train and validate a network — PyTorch tensors, batching, regularization and learning curves.
+  Week 15: Represent language — Tokenization, TF-IDF, embeddings, sentiment and entity tagging.
+  Week 16: Represent images — Convolution, transfer learning, classification, detection and segmentation.
+  Practical resource: Compare a simple classifier and a neural model on a labeled image dataset. Inspect five errors and report the weakest class.
+
+Month 5: Computer vision and representation learning
+Select appropriate vision metrics and evaluate transfer across different image conditions.
+  Week 17: Prepare images — Pixels, channels, scaling, augmentation and grouped splits.
+  Week 18: Classify and explain — CNNs, transfer learning and interpreting errors by class.
+  Week 19: Detect and segment — Bounding boxes, IoU, precision–recall and segmentation masks.
+  Week 20: Compare representations — Vision transformers, embeddings and shifts in lighting or viewpoint.
+  Practical resource: Test visual quality inspection using public images and compare the false-alarm rate across lighting conditions.
+
+Month 6: Generative AI and LLMs
+Explain how a language model uses context and test whether its output satisfies an explicit contract.
+  Week 21: Understand transformers — Attention, tokenization, context windows and autoregressive decoding.
+  Week 22: Compare generation controls — Sampling, temperature, token budgets and open-weight models.
+  Week 23: Engineer context — Instructions, evidence ordering, few-shot examples, and clear fallback behavior.
+  Week 24: Validate model outputs — Structured extraction, schema checking, tool-call boundaries and regression tests.
+  Practical resource: Extract fields from a set of synthetic support tickets. Compare two prompts against labeled expected outputs and record errors.
+
+Month 7: Embeddings, retrieval and RAG
+Retrieve source evidence and separate search failures from answer failures.
+  Week 25: Build the collection — Parse documents, preserve page metadata and choose a chunking strategy.
+  Week 26: Compare search methods — Keyword search, cosine similarity, vectors and metadata filtering.
+  Week 27: Improve retrieval — Hybrid search, BM25, reciprocal rank fusion and reranking.
+  Week 28: Test grounded answers — Citations, abstention, retrieval hit rate and access-aware results.
+  Practical resource: Build cited Q&A from public documents and test answerable, ambiguous and unsupported questions separately.
+
+Month 8: AI agents and Model Context Protocol
+Design a bounded workflow with typed tool inputs and a human review boundary.
+  Week 29: Pick the control flow — Contrast a fixed workflow with a model-selected path; define terminal states.
+  Week 30: Scope tool actions — Typed arguments, authorization, read-only access and explicit approval.
+  Week 31: Keep state and context — Represent state, handle retries, and compare state with long-term memory.
+  Week 32: Introduce MCP — Hosts, clients, servers, tools and resources; inspect an agent trace and evaluate task completion.
+  Practical resource: Build a synthetic support triage workflow that recommends an action and waits for approval before any write.
+
+Month 9: Advanced applied AI project
+Integrate retrieval, tool controls or multimodal inference while preserving measurable acceptance criteria.
+  Week 33: Define the case — Choose a public or synthetic dataset with a defensible task boundary and baseline.
+  Week 34: Build one end-to-end path — Implement extraction, ranking or generation with an auditable source trail.
+  Week 35: Compare alternatives — Run an ablation or compare two configurations on the same questions.
+  Week 36: Defend the result — Present what works, unresolved failures, usage cost and next experiments.
+  Practical resource: Choose a schema-grounded SQL helper with a read-only synthetic database, a document assistant, or a multimodal search prototype.
+
+Month 10: Voice and multimodal AI
+Design a voice or document-understanding study and measure its major failure modes.
+  Week 37: Represent audio — Sample rate, STT, TTS, voice-activity detection and word error rate.
+  Week 38: Plan a voice turn — Streaming, interruptions, turn-taking, latency and escalation.
+  Week 39: Combine text and images — Vision-language models, OCR, document layout and evidence attribution.
+  Week 40: Evaluate across modalities — Word error rates, image/chart evidence, refusals and performance by input condition.
+  Practical resource: Evaluate a synthetic voice-assistance flow under clear and noisy conditions, then compare OCR-only with image-aware extraction on public documents.
+
+Month 11: Model adaptation and local inference
+Choose among prompting, retrieval, fine-tuning and model compression using a controlled comparison.
+  Week 41: Decide whether to adapt — Data readiness, supervised fine-tuning, held-out task sets and RAG tradeoffs.
+  Week 42: Study parameter-efficient adaptation — LoRA, QLoRA, adapter datasets and evaluation.
+  Week 43: Understand preference methods — Preference pairs, DPO, RLHF fundamentals and what reward proxies miss.
+  Week 44: Measure local inference — Quantization, model size, latency, memory and KV-cache intuition.
+  Practical resource: Compare two settings of a small local model on a fixed test set. Record quality, latency and resource use rather than assuming compression is free.
+
+Month 12: AI evaluation and responsible AI
+Produce an evaluation report that supports an informed go/no-go decision.
+  Week 45: Specify test cases — Golden datasets, representative input conditions and rubric design.
+  Week 46: Check groundedness — Citation support, unsupported claims, refusal behavior and evaluator disagreement.
+  Week 47: Review reliability — Data privacy, bias, access checks and defensive review of untrusted document instructions.
+  Week 48: Compare operating choices — Human oversight, error budgets, cost/latency, routing and model fallback.
+  Practical resource: Evaluate a complete AI pipeline on a frozen dataset. Report failures, the denominator for every metric and what should block release.
+
+Program inquiries: https://www.quantoraanalytics.in/internship/?program=1year#apply

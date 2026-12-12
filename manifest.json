@@ -4,8 +4,8 @@
   "description": "Enterprise AI Consulting — Generative AI, Voice AI, RAG, MLOps",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#050814",
-  "theme_color": "#3b82f6",
+  "background_color": "#111513",
+  "theme_color": "#111513",
   "orientation": "portrait-primary",
   "icons": [
     {

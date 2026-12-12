@@ -1,197 +1,159 @@
-// Quantora Analytics – Interaction Layer
-// Mobile nav · Scroll reveal · Forms · FAQ accordion · Count-up · Sticky header
+
+function setStatus(status, message, state) {
+  status.textContent = message;
+  status.dataset.state = state;
+}
+
+async function submitForm(event) {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity() || form.getAttribute("aria-busy") === "true") return;
+  const button = form.querySelector('button[type="submit"], button:not([type])');
+  const status = form.querySelector(".form-status");
+  const label = button.textContent;
+  const data = new FormData(form);
+  form.setAttribute("aria-busy", "true");
+  button.disabled = true;
+  button.textContent = "Sending…";
+  setStatus(status, "Sending…", "pending");
+  try {
+    const response = await fetch(form.action, {
+      method: form.method,
+      headers: { Accept: "application/json" },
+      body: data,
+      signal: typeof globalThis.AbortSignal?.timeout === "function" ? AbortSignal.timeout(20000) : undefined
+    });
+    if (!response.ok) throw new Error("Submission rejected");
+    const program = data.get?.("program");
+    form.reset();
+    if (form.matches?.("[data-academy-form]")) {
+      form.dispatchEvent(new CustomEvent("quantora:submitted", { detail: { program } }));
+    }
+    setStatus(status, "Received. Thank you for getting in touch.", "success");
+  } catch {
+    setStatus(status, "Could not confirm receipt. Please try again or email Quantora.", "error");
+  } finally {
+    form.removeAttribute("aria-busy");
+    button.disabled = false;
+    button.textContent = label;
+  }
+}
+
+function initializeNavigation() {
+  const nav = document.querySelector(".q-nav");
+  const toggle = document.querySelector(".q-menu");
+  if (!nav || !toggle) return;
+  const narrow = window.matchMedia("(max-width: 69rem)");
+  const dropdown = nav.querySelector("details");
+  function closeMenu() {
+    nav.hidden = narrow.matches;
+    toggle.hidden = !narrow.matches;
+    toggle.setAttribute("aria-expanded", "false");
+    if (dropdown) dropdown.open = false;
+  }
+  closeMenu();
+  narrow.addEventListener("change", closeMenu);
+  toggle.addEventListener("click", () => {
+    nav.hidden = !nav.hidden;
+    toggle.setAttribute("aria-expanded", String(!nav.hidden));
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key !== "Escape") return;
+    if (dropdown?.open) {
+      dropdown.open = false;
+      dropdown.querySelector("summary").focus();
+    } else if (!nav.hidden && narrow.matches) {
+      closeMenu();
+      toggle.focus();
+    }
+  });
+}
+
+function initializeAcademy() {
+  const program = document.getElementById("program");
+  if (!program) return;
+  const selectProgram = value => {
+    if (Array.from(program.options).some(option => option.value === value)) {
+      program.value = value;
+    }
+  };
+  document.querySelectorAll("[data-program]").forEach(link => {
+    link.addEventListener("click", () => selectProgram(link.dataset.program));
+  });
+  const value = new URLSearchParams(location.search).get("program");
+  if (value) selectProgram(value);
+}
+
+function initializeFAQs() {
+  document.querySelectorAll(".faq-question[aria-controls]").forEach(button => {
+    button.addEventListener("click", () => {
+      const answer = document.getElementById(button.getAttribute("aria-controls"));
+      if (!answer) return;
+      const expanded = button.getAttribute("aria-expanded") !== "true";
+      button.setAttribute("aria-expanded", String(expanded));
+      answer.hidden = !expanded;
+      const icon = button.querySelector(".faq-icon");
+      if (icon) icon.textContent = expanded ? "−" : "+";
+    });
+  });
+}
+
+function initializeLabs() {
+  const policies = [
+    ["Refund policy", "Refund requests within 30 days go to support. Customized items require review."],
+    ["Escalation policy", "Unclear requests and payment disputes require a human support lead."],
+    ["Data retention policy", "Synthetic trial transcripts are deleted after the evaluation period."]
+  ];
+  const search = document.querySelector('[data-lab="search"]');
+  search?.addEventListener("submit", event => {
+    event.preventDefault();
+    const terms = new FormData(search).get("query").toLowerCase().match(/[a-z0-9]+/g) || [];
+    const matches = policies.filter(policy => terms.some(term => policy.join(" ").toLowerCase().includes(term)));
+    search.querySelector("output").textContent = matches.length
+      ? matches.map(([title, excerpt]) => title + " — " + excerpt).join(" ")
+      : "No matching evidence in the sample policies.";
+  });
+  const costModel = document.querySelector('[data-lab="roi"]');
+  costModel?.addEventListener("submit", event => {
+    event.preventDefault();
+    if (!costModel.reportValidity()) return;
+    const input = new FormData(costModel);
+    const hours = Number(input.get("calls")) * Number(input.get("minutes")) / 60;
+    const net = hours * Number(input.get("rate")) - Number(input.get("cost"));
+    const format = new Intl.NumberFormat(undefined, { maximumFractionDigits: 2 });
+    costModel.querySelector("output").textContent = format.format(hours) +
+      " reviewer hours/month released. Estimated net monthly value: " +
+      format.format(net) + " in the entered currency.";
+  });
+  function showScenario(selector, result, scenarios) {
+    const field = document.querySelector(selector);
+    field?.addEventListener("change", () => {
+      document.querySelector(result).textContent = scenarios[field.value] || "";
+    });
+  }
+  showScenario("[data-call]", "[data-call-result]", {
+    review: "Caller: I need a refund for a customized order. Agent: I’ll route this to our review team. Rubric: reason captured; human review requested.",
+    resolve: "Caller: Where is my order? Agent: It is scheduled for tomorrow. Rubric: status provided; identity check not evidenced in this excerpt."
+  });
+  showScenario("[data-voice]", "[data-voice-result]", {
+    refund: "Collect the order reference and transfer to the refund review queue.",
+    status: "Verify the caller before reading approved shipment details.",
+    unclear: "Ask one clarifying question, then offer a human handoff."
+  });
+}
 
 document.addEventListener("DOMContentLoaded", () => {
-  const body = document.body;
-  const navToggle = document.querySelector(".nav-toggle");
-  const siteNav = document.querySelector(".site-nav");
-
-  // ─── Mobile navigation toggle ───────────────────────────────────────────────
-  if (navToggle && siteNav) {
-    navToggle.addEventListener("click", () => {
-      const isOpen = body.classList.toggle("nav-open");
-      navToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    siteNav.addEventListener("click", (event) => {
-      const target = event.target;
-      if (target instanceof HTMLElement && target.tagName === "A" && body.classList.contains("nav-open")) {
-        body.classList.remove("nav-open");
-        navToggle.setAttribute("aria-expanded", "false");
-      }
-    });
-
-    // Close nav on outside click
-    document.addEventListener("click", (e) => {
-      if (body.classList.contains("nav-open") && !navToggle.contains(e.target) && !siteNav.contains(e.target)) {
-        body.classList.remove("nav-open");
-        navToggle.setAttribute("aria-expanded", "false");
-      }
-    });
+  initializeNavigation();
+  initializeAcademy();
+  const focus = document.querySelector?.('#contact-form select[name="focus"]');
+  const requestFocus = focus && new URLSearchParams(location.search).get("focus");
+  if (requestFocus && Array.from(focus.options).some(option => option.value === requestFocus)) {
+    focus.value = requestFocus;
   }
-
-  // ─── Sticky header shadow on scroll ─────────────────────────────────────────
-  const siteHeader = document.querySelector(".site-header");
-  if (siteHeader) {
-    const onScroll = () => {
-      if (window.scrollY > 10) {
-        siteHeader.classList.add("scrolled");
-      } else {
-        siteHeader.classList.remove("scrolled");
-      }
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-  }
-
-  // ─── Scroll reveal animations ────────────────────────────────────────────────
-  const animated = document.querySelectorAll("[data-animate]");
-  if ("IntersectionObserver" in window && animated.length) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
-    );
-    animated.forEach((el) => observer.observe(el));
-  } else {
-    animated.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  // ─── FAQ Accordion ───────────────────────────────────────────────────────────
-  const faqItems = document.querySelectorAll(".faq-question");
-  faqItems.forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const expanded = btn.getAttribute("aria-expanded") === "true";
-      const answerId = btn.getAttribute("aria-controls");
-      const answer = document.getElementById(answerId);
-      const icon = btn.querySelector(".faq-icon");
-
-      // Collapse all others
-      faqItems.forEach((other) => {
-        if (other !== btn) {
-          other.setAttribute("aria-expanded", "false");
-          const otherId = other.getAttribute("aria-controls");
-          const otherAnswer = document.getElementById(otherId);
-          const otherIcon = other.querySelector(".faq-icon");
-          if (otherAnswer) otherAnswer.hidden = true;
-          if (otherIcon) otherIcon.textContent = "+";
-          other.closest(".faq-item").classList.remove("faq-open");
-        }
-      });
-
-      // Toggle current
-      btn.setAttribute("aria-expanded", String(!expanded));
-      if (answer) answer.hidden = expanded;
-      if (icon) icon.textContent = expanded ? "+" : "−";
-      btn.closest(".faq-item").classList.toggle("faq-open", !expanded);
-    });
+  initializeFAQs();
+  initializeLabs();
+  document.querySelectorAll("[data-ajax-form]").forEach(form => form.addEventListener("submit", submitForm));
+  document.querySelectorAll("#footer-year").forEach(element => {
+    element.textContent = String(new Date().getFullYear());
   });
-
-  // ─── AJAX Form Submission ────────────────────────────────────────────────────
-  const handleFormSubmission = async (event) => {
-    event.preventDefault();
-    const form = event.target;
-    const btn = form.querySelector('button[type="submit"]');
-    let statusEl = form.querySelector(".form-status");
-    if (!statusEl) {
-      statusEl = document.createElement("p");
-      statusEl.className = "form-status";
-      form.appendChild(statusEl);
-    }
-
-    if (!form.checkValidity()) {
-      statusEl.textContent = "Please complete all required fields.";
-      statusEl.className = "form-status error";
-      return;
-    }
-
-    const originalBtnText = btn.textContent;
-    btn.textContent = "Sending…";
-    btn.disabled = true;
-
-    try {
-      const response = await fetch(form.action, {
-        method: form.method,
-        body: new FormData(form),
-        headers: { Accept: "application/json" },
-      });
-
-      if (response.ok) {
-        statusEl.textContent = "✓ Message sent! We'll reply within 24 hours.";
-        statusEl.className = "form-status success";
-        form.reset();
-      } else {
-        const result = await response.json().catch(() => ({}));
-        statusEl.textContent = result.errors
-          ? result.errors.map((e) => e.message).join(", ")
-          : "Oops! There was a problem. Please email us directly.";
-        statusEl.className = "form-status error";
-      }
-    } catch {
-      statusEl.textContent = "Oops! There was a problem. Please email us directly.";
-      statusEl.className = "form-status error";
-    } finally {
-      btn.textContent = originalBtnText;
-      btn.disabled = false;
-    }
-  };
-
-  ["contact-form", "internshipForm"].forEach((id) => {
-    const form = document.getElementById(id);
-    if (form) form.addEventListener("submit", handleFormSubmission);
-  });
-
-  // ─── Footer year ─────────────────────────────────────────────────────────────
-  const year = new Date().getFullYear();
-  document.querySelectorAll("#footer-year").forEach((el) => {
-    el.textContent = String(year);
-  });
-
-  // ─── Count-up animations ─────────────────────────────────────────────────────
-  const metrics = document.querySelectorAll(".metric-value[data-target]");
-  if ("IntersectionObserver" in window && metrics.length) {
-    const countObserver = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          const target = parseFloat(el.getAttribute("data-target"));
-          const suffix = el.getAttribute("data-suffix") || "";
-          const prefix = el.getAttribute("data-prefix") || "";
-          const duration = 1800;
-          const fps = 60;
-          const totalFrames = Math.round((duration / 1000) * fps);
-          let frame = 0;
-          const ease = (t) => t * (2 - t);
-          const timer = setInterval(() => {
-            frame++;
-            const val = Math.round(target * ease(frame / totalFrames) * 10) / 10;
-            el.textContent = `${prefix}${Number.isInteger(val) ? val : val.toFixed(1)}${suffix}`;
-            if (frame >= totalFrames) {
-              clearInterval(timer);
-              el.textContent = `${prefix}${target}${suffix}`;
-            }
-          }, 1000 / fps);
-          obs.unobserve(el);
-        });
-      },
-      { threshold: 0.5 }
-    );
-    metrics.forEach((el) => countObserver.observe(el));
-  }
-
-  // ─── Internship program selector ─────────────────────────────────────────────
-  window.selectProgram = function (programName) {
-    const programField = document.getElementById("program");
-    if (programField) programField.value = programName;
-    const formSection = document.getElementById("apply-form");
-    if (formSection) {
-      formSection.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
 });
