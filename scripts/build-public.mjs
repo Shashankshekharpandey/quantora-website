@@ -22,7 +22,7 @@ const publicFiles = new Set([
   "assets/css/style.css", "assets/css/quantora.css", "assets/css/academy.css",
   "assets/js/main.js", "assets/js/academy.js", "assets/js/refinement.js", "assets/css/refinement.css", "assets/css/homepage.css", "assets/js/homepage.js",
   "assets/img/homepage-voice.webp", "assets/img/homepage-knowledge.webp",
-  "assets/img/favicon.svg", "assets/img/shashank-pandey.jpg",
+  "assets/img/favicon.svg", "favicon.ico", "assets/img/favicon-48.png", "assets/img/favicon-96.png", "assets/img/favicon-192.png", "assets/img/favicon-512.png", "assets/img/favicon-maskable-512.png", "assets/img/apple-touch-icon.png", "assets/img/shashank-pandey.jpg",
   "assets/img/architecture-flow.svg", "assets/img/quantora-engineering.jpg",
   "assets/img/quantora-share.png", "assets/img/quantora-workbench.webp",
   "assets/img/academy-study.webp", "assets/img/academy-study-small.webp",
